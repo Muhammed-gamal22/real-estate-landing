@@ -1,15 +1,20 @@
 import CustomError from "@/lib/customError";
 
-export function buildApiUrl(endpoint: string) {
-    const baseUrl = process.env.NEXT_PUBLIC_BASE_URL?.replace(/\/+$/, "");
+const BACKEND_URL =
+    process.env.API_BASE_URL ||
+    "http://192.168.100.14:8001";
 
-    if (!baseUrl) {
-        throw new Error("NEXT_PUBLIC_BASE_URL is not configured");
-    }
+export const buildApiUrl = (
+    path: string
+) => {
+    const baseUrl =
+        BACKEND_URL.replace(/\/$/, "");
 
-    return `${baseUrl}${endpoint.startsWith("/") ? endpoint : `/${endpoint}`}`;
-}
+    const cleanPath =
+        path.replace(/^\//, "");
 
+    return `${baseUrl}/${cleanPath}`;
+};
 export async function parseError(res: Response): Promise<never> {
     let message = "Request failed";
     let payload: unknown = null;
@@ -26,7 +31,6 @@ export async function parseError(res: Response): Promise<never> {
             message = (payload as any).message;
         }
     } catch {
-        // response has no JSON body (204, HTML error, etc.)
     }
 
     throw new CustomError(message, res.status);

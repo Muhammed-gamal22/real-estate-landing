@@ -21,7 +21,6 @@ const CompanySchema = new mongoose.Schema({
         ]
     },
     address: { type: String, required: true },
-
     logo: { type: String, select: false },
     package: { type: String, required: true },
     commercial_register: { type: Number, required: [true, "Commercial register is required"] },
@@ -38,10 +37,6 @@ const CompanySchema = new mongoose.Schema({
         virtuals: true
     }
 });
-CompanySchema.virtual("status_name").get(function () {
-    if (this.status === "1") return "نشط"
-    if (this.status === "2") return "تجريبى"
-    if (this.status === "3") return "منتهى"
-})
+
 const Company = mongoose.model("Company", CompanySchema);
 module.exports = Company;

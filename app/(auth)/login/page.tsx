@@ -7,6 +7,11 @@ import { Button } from "@/components/ui/button";
 import { Building2, LogIn, Eye, EyeOff, ArrowLeft } from "lucide-react";
 import { useAuth } from "@/contexts/AuthContext";
 import { usePathname, useRouter } from "next/navigation";
+import axios from "axios";
+import { FormProvider, useForm } from "react-hook-form";
+import { CompanyFormProps, LoginProps } from "@/types";
+import { postData } from "@/services/services";
+import CustomInput from "@/customs/Input";
 
 const schema = z.object({
     email: z.string().trim().email("بريد غير صالح").max(255),
@@ -14,23 +19,25 @@ const schema = z.object({
 });
 
 const Login = () => {
-    const { login } = useAuth();
-    const navigate = useRouter();
-    const path = usePathname()
-
-    const [form, setForm] = useState({ email: "", password: "" });
+    const router = useRouter();
     const [showPw, setShowPw] = useState(false);
     const [loading, setLoading] = useState(false);
+    const methods = useForm<LoginProps>({
+        mode: "onTouched",
+        defaultValues: {
+            user_email: "",
+            user_password: ""
+        },
+    });
 
-    const submit = async (e: React.FormEvent) => {
-        e.preventDefault();
-        const r = schema.safeParse(form);
-        if (!r.success) return toast.error(r.error.issues[0].message);
-        setLoading(true);
+    const onSubmit = async (data: LoginProps) => {
         try {
-            const user = await login(form.email, form.password);
-            toast.success(`مرحباً ${user.fullName}`);
-            // navigate(path ?? "/app");
+            setLoading(true);
+            const response = await postData("companies/login", data);
+            toast.success("تم تسجيل الدخول بنجاح");
+            window.open(`http://localhost:8080/login/${response.companyUser?.company_id}?token=${response.token}`, "_blank")
+        } catch (error: any) {
+            toast.error(error.message);
         } finally {
             setLoading(false);
         }
@@ -56,34 +63,52 @@ const Login = () => {
                     <h2 className="text-2xl font-heading font-bold mb-2">أهلاً بعودتك</h2>
                     <p className="text-sm text-[hsl(40_10%_65%)] mb-6">سجّل دخولك للوصول إلى لوحة تحكم شركتك.</p>
 
-                    <form onSubmit={submit} className="space-y-4">
-                        <div>
-                            <label className="text-xs text-[hsl(40_10%_65%)] mb-1.5 block">البريد الإلكترونى</label>
-                            <input dir="ltr" type="email" className={inputCls} value={form.email} onChange={(e) => setForm({ ...form, email: e.target.value })} placeholder="you@company.com" maxLength={255} required />
-                        </div>
-                        <div>
-                            <label className="text-xs text-[hsl(40_10%_65%)] mb-1.5 block">كلمة المرور</label>
-                            <div className="relative">
-                                <input dir="ltr" type={showPw ? "text" : "password"} className={inputCls} value={form.password} onChange={(e) => setForm({ ...form, password: e.target.value })} placeholder="••••••••" maxLength={100} required />
-                                <button type="button" onClick={() => setShowPw((v) => !v)} className="absolute left-3 top-1/2 -translate-y-1/2 text-[hsl(40_10%_65%)]">
-                                    {showPw ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
-                                </button>
+                    <FormProvider {...methods}>
+                        <form onSubmit={methods.handleSubmit(onSubmit)} className="space-y-4">
+                            <CustomInput
+                                name="user_email"
+                                type="email"
+                                label="البريد الإلكتروني للشركة *"
+                                placeholder="company@domain.com"
+                                rules={{
+                                    required: "البريد الإلكتروني مطلوب",
+                                    pattern: {
+                                        value: /^[^\s@]+@[^\s@]+\.[^\s@]+$/,
+                                        message: "صيغة البريد الإلكتروني غير صحيحة",
+                                    },
+                                }}
+                            />
+
+                            <CustomInput
+                                name="user_password"
+                                type={showPw ? "text" : "password"}
+                                label="كلمة المرور *"
+                                placeholder="••••••••"
+                                rules={{
+                                    required: "كلمة المرور مطلوبة",
+                                    minLength: {
+                                        value: 6,
+                                        message: "كلمة المرور يجب أن تكون 6 أحرف على الأقل",
+                                    },
+                                }}
+
+                            />
+
+
+                            <div className="flex items-center justify-between text-xs">
+                                <label className="flex items-center gap-2 text-[hsl(40_15%_85%)]">
+                                    <input type="checkbox" className="accent-[hsl(40_70%_60%)]" />
+                                    تذكّرنى
+                                </label>
+                                <Link href="/forgot-password" className="gold-text hover:underline">نسيت كلمة المرور؟</Link>
                             </div>
-                        </div>
 
-                        <div className="flex items-center justify-between text-xs">
-                            <label className="flex items-center gap-2 text-[hsl(40_15%_85%)]">
-                                <input type="checkbox" className="accent-[hsl(40_70%_60%)]" />
-                                تذكّرنى
-                            </label>
-                            <Link href="/forgot-password" className="gold-text hover:underline">نسيت كلمة المرور؟</Link>
-                        </div>
-
-                        <Button type="submit" disabled={loading} className="w-full gold-gradient text-[hsl(220_30%_10%)] font-semibold h-12">
-                            <LogIn className="w-4 h-4 ml-2" />
-                            {loading ? "جارٍ الدخول..." : "تسجيل الدخول"}
-                        </Button>
-                    </form>
+                            <Button type="submit" disabled={loading} className="w-full cursor-pointer gold-gradient text-[hsl(220_30%_10%)] font-semibold h-12">
+                                <LogIn className="w-4 h-4 ml-2" />
+                                {loading ? "جارٍ الدخول..." : "تسجيل الدخول"}
+                            </Button>
+                        </form>
+                    </FormProvider>
 
                     <div className="mt-6 pt-6 border-t border-[hsl(40_30%_25%/0.2)] text-center">
                         <p className="text-sm text-[hsl(40_15%_85%)]">

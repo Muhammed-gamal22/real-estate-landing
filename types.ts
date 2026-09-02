@@ -43,6 +43,11 @@ export interface CompanyFormProps {
     user_password?: string;
     terms?: boolean;
 }
+
+export interface LoginProps {
+    user_email: string;
+    user_password: string;
+}
 export interface companyStatus {
     id: number;
     label: string;
