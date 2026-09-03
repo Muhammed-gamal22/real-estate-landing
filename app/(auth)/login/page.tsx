@@ -35,6 +35,7 @@ const Login = () => {
             setLoading(true);
             const response = await postData("companies/login", data);
             toast.success("تم تسجيل الدخول بنجاح");
+            console.log(response.companyUser?.company_id)
             window.open(`http://localhost:8080/login/${response.companyUser?.company_id}?token=${response.token}`, "_blank")
         } catch (error: any) {
             toast.error(error.message);

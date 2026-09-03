@@ -1,7 +1,7 @@
 import { MessageCircle } from "lucide-react";
 
-const WhatsAppFloat = ({ message = "مرحباً، أرغب بالاستفسار عن العقارات المتوفرة" }: { message?: string }) => {
-    const phone = "966500000000";
+const WhatsAppFloat = ({ message = "مرحيا انا مهتم ب نظام عقاري" }: { message?: string }) => {
+    const phone = "201008978519";
     const url = `https://wa.me/${phone}?text=${encodeURIComponent(message)}`;
     return (
         <a

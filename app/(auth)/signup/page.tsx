@@ -14,8 +14,6 @@ const statusOptions: SelectOption[] = [
 ];
 
 const SignUp = () => {
-
-
     return (
         <section className="pt-28 pb-20 min-h-screen">
             <div className="container mx-auto px-4">
@@ -53,7 +51,7 @@ const SignUp = () => {
                                 </li>
                             ))}
                         </ul>
-
+                        {/* 
                         <div className="lux-card rounded-xl p-5 border border-[hsl(40_70%_55%/0.25)] space-y-3 bg-[hsl(220_30%_6%/0.8)]">
                             <div className="flex items-center gap-2 text-[hsl(40_70%_60%)]">
                                 <ShieldCheck className="w-5 h-5" />
@@ -66,7 +64,7 @@ const SignUp = () => {
                                 واحدة متماسكة."
                             </p>
                             <p className="text-xs gold-text font-medium">— خالد الأحمدي، دار الخليج العقارية</p>
-                        </div>
+                        </div> */}
                     </div>
                     <div className="lg:col-span-7">
                         <div className="lux-card rounded-2xl p-6 md:p-9 luxury-shadow border border-[hsl(40_30%_25%/0.3)] bg-[hsl(220_30%_7%)]">
