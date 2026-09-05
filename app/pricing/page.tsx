@@ -76,14 +76,14 @@ const Pricing = () => {
                     <h1 className="text-5xl md:text-6xl font-heading font-bold text-white mb-5">اختر ما يناسب <span className="gold-text">حجم شركتك</span></h1>
                     <p className="text-lg text-[hsl(40_15%_85%)] mb-8">جميع الباقات تشمل 14 يوم تجربة مجانية بدون بطاقة ائتمان.</p>
 
-                    <div className="inline-flex items-center bg-[hsl(220_30%_5%)] border gold-border rounded-full p-1">
+                    <div className="inline-flex cursor-pointer items-center bg-[hsl(220_30%_5%)] border gold-border rounded-full p-1">
                         <button
                             onClick={() => setYearly(false)}
-                            className={`px-5 py-2 rounded-full text-sm font-semibold transition-all ${!yearly ? "gold-gradient text-[hsl(220_30%_10%)]" : "text-[hsl(40_15%_85%)]"}`}
+                            className={`px-5 py-2  cursor-pointer rounded-full text-sm font-semibold transition-all ${!yearly ? "gold-gradient text-[hsl(220_30%_10%)]" : "text-[hsl(40_15%_85%)]"}`}
                         >شهرى</button>
                         <button
                             onClick={() => setYearly(true)}
-                            className={`px-5 py-2 rounded-full text-sm font-semibold transition-all ${yearly ? "gold-gradient text-[hsl(220_30%_10%)]" : "text-[hsl(40_15%_85%)]"}`}
+                            className={`px-5 py-2 cursor-pointer rounded-full text-sm font-semibold transition-all ${yearly ? "gold-gradient text-[hsl(220_30%_10%)]" : "text-[hsl(40_15%_85%)]"}`}
                         >سنوى <span className="text-[10px] mr-1">(وفّر 20%)</span></button>
                     </div>
                 </div>
