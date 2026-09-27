@@ -14,8 +14,6 @@ const statusOptions: SelectOption[] = [
 ];
 
 const SignUp = () => {
-
-
     return (
         <section className="pt-28 pb-20 min-h-screen">
             <div className="container mx-auto px-4">

@@ -4,23 +4,12 @@ import Link from "next/link";
 import { z } from "zod";
 import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
-import { Building2, LogIn, Eye, EyeOff, ArrowLeft } from "lucide-react";
-import { useAuth } from "@/contexts/AuthContext";
-import { usePathname, useRouter } from "next/navigation";
-import axios from "axios";
+import { Building2, LogIn, ArrowLeft } from "lucide-react";
 import { FormProvider, useForm } from "react-hook-form";
-import { CompanyFormProps, LoginProps } from "@/types";
+import { LoginProps } from "@/types";
 import { postData } from "@/services/services";
 import CustomInput from "@/customs/Input";
-
-const schema = z.object({
-    email: z.string().trim().email("بريد غير صالح").max(255),
-    password: z.string().min(6, "كلمة المرور قصيرة").max(100),
-});
-
 const Login = () => {
-    const router = useRouter();
-    const [showPw, setShowPw] = useState(false);
     const [loading, setLoading] = useState(false);
     const methods = useForm<LoginProps>({
         mode: "onTouched",
@@ -35,7 +24,7 @@ const Login = () => {
             setLoading(true);
             const response = await postData("companies/login", data);
             toast.success("تم تسجيل الدخول بنجاح");
-            window.open(`http://localhost:8080/login/${response.companyUser?.company_id}?token=${response.token}`, "_blank")
+            window.open(`${process.env.NEXT_PUBLIC_REDIRECT_TO_URL}/login/${response.companyUser?.company_id}?token=${response.token}`, "_blank")
         } catch (error: any) {
             toast.error(error.message);
         } finally {
@@ -81,7 +70,7 @@ const Login = () => {
 
                             <CustomInput
                                 name="user_password"
-                                type={showPw ? "text" : "password"}
+                                type={"password"}
                                 label="كلمة المرور *"
                                 placeholder="••••••••"
                                 rules={{
@@ -95,13 +84,13 @@ const Login = () => {
                             />
 
 
-                            <div className="flex items-center justify-between text-xs">
+                            {/* <div className="flex items-center justify-between text-xs">
                                 <label className="flex items-center gap-2 text-[hsl(40_15%_85%)]">
                                     <input type="checkbox" className="accent-[hsl(40_70%_60%)]" />
                                     تذكّرنى
                                 </label>
                                 <Link href="/forgot-password" className="gold-text hover:underline">نسيت كلمة المرور؟</Link>
-                            </div>
+                            </div> */}
 
                             <Button type="submit" disabled={loading} className="w-full cursor-pointer gold-gradient text-[hsl(220_30%_10%)] font-semibold h-12">
                                 <LogIn className="w-4 h-4 ml-2" />

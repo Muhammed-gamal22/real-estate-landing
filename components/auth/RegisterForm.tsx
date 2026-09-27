@@ -21,21 +21,22 @@ const RegisterForm = () => {
         .toISOString()
         .split("T")[0];
     const { data: dataRes } = useQuery({
-        queryKey: ["/companies/getCompanyPackages"],
-        queryFn: () => getData("/companies/getCompanyPackages"),
+        queryKey: ["/packages/public"],
+        queryFn: () => getData("/packages/public"),
     })
+
     const { data: statusRes } = useQuery({
-        queryKey: ["/companies/getCompanyStatus"],
-        queryFn: () => getData("/companies/getCompanyStatus")
+        queryKey: ["/status/public"],
+        queryFn: () => getData("/status/public")
     })
     const packageOptions = dataRes?.data?.packages?.map((item: string) => ({
         value: item,
         label: item,
     }));
 
-    const statusOptions = statusRes?.data?.status?.map((item: string) => ({
-        value: item,
-        label: item,
+    const statusOptions = statusRes?.data?.status?.map((item: { value: string, label: string }) => ({
+        value: item.label,
+        label: item.label,
     }));
     const methods = useForm<CompanyFormProps>({
         mode: "onTouched",
@@ -47,6 +48,10 @@ const RegisterForm = () => {
             commercial_register: "",
             package: "أساسى",
             status: "نشط",
+            location: {
+                lng: "",
+                lat: ""
+            },
             renewal_date: defaultRenewalDate,
             akar_number: "50",
             client_number: "200",
@@ -56,7 +61,7 @@ const RegisterForm = () => {
     });
     const onSubmit = async (data: CompanyFormProps) => {
         try {
-            await postData("companies", data);
+            await postData("companies/register-company", data);
             toast.success("تم إنشاء الحساب بنجاح");
             router.push("/login");
         } catch (error: any) {
@@ -124,7 +129,7 @@ const RegisterForm = () => {
                         }}
                     />
                 </div>
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <div className="grid col-span-3">
                     <CustomInput
                         name="commercial_register"
                         type="number"
@@ -138,6 +143,9 @@ const RegisterForm = () => {
                             },
                         }}
                     />
+                </div>
+
+                <div className='grid grid-cols-1 md:grid-cols-3 gap-4'>
                     <CustomInput
                         name="address"
                         label="عنوان ومقر الشركة *"
@@ -150,6 +158,10 @@ const RegisterForm = () => {
                             },
                         }}
                     />
+
+                    <CustomInput type="number" rules={{ required: "خط الطول مطلوب" }} placeholder="خط الطول" name="location.lng" />
+                    <CustomInput type="number" rules={{ required: "خط العرض مطلوب" }} placeholder="خط العرض" name="location.lat" />
+
                 </div>
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                     <SelectBox

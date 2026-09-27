@@ -5,8 +5,6 @@ import SiteNavbar from "@/components/SiteNavbar";
 import SiteFooter from "@/components/SiteFooter";
 import WhatsAppFloat from "@/components/WhatsAppFloat";
 import { AuthProvider } from "@/contexts/AuthContext";
-import { getQueryClient } from "@/lib/queryClient";
-import { QueryClientProvider } from "@tanstack/react-query";
 import { CustomLayout } from "@/layout/CustomLayout";
 
 const geistSans = Geist({
@@ -25,7 +23,6 @@ export const metadata: Metadata = {
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
-  const queryClient = getQueryClient();
   return (
     <html
       lang="en"

@@ -34,6 +34,10 @@ export interface CompanyFormProps {
     phone: string;
     address: string;
     package: string;
+    location: {
+        lng: string,
+        lat: string
+    },
     status: string;
     renewal_date: string;
     akar_number: string;
