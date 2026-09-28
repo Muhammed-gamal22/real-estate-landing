@@ -86,3 +86,22 @@ export interface ErrorResponse {
     status: string;
     message: string;
 }
+export interface Company {
+    address: string;
+    akar_number: string;
+    client_number: string;
+    commercial_register: number;
+    created_at: string;
+    email: string;
+    id: string;
+    location: {
+        lat: number;
+        lng: number;
+    };
+    name: string;
+    package: string;
+    phone: string;
+    renewal_date: string;
+    status: string;
+    _id: string;
+}
