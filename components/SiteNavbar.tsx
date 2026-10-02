@@ -11,7 +11,7 @@ const navItems = [
     { to: "/features", label: "المميزات" },
     { to: "/pricing", label: "الأسعار" },
     { to: "/customers", label: "العملاء" },
-    { to: "/resources", label: "الموارد" },
+    // { to: "/resources", label: "الموارد" },
     { to: "/contact", label: "تواصل معنا" },
 ];
 

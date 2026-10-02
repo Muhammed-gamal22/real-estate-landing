@@ -105,3 +105,29 @@ export interface Company {
     status: string;
     _id: string;
 }
+export interface Package {
+    _id: string;
+    package_name: string;
+    package_price: number;
+    number_of_users: number;
+    number_of_properties: number;
+    features: any[];
+    most_popular: boolean;
+}
+export interface StatsType {
+    name: string;
+    value: number;
+}
+import {
+    ArrowLeft, Building2, Users, BarChart3, ShieldCheck, Sparkles, Check,
+    Zap, Globe, Layers, Bell, CreditCard, Quote, Star, PlayCircle,
+} from "lucide-react";
+
+const modules = [
+    { icon: Building2, t: "إدارة العقارات", d: "سجل كل عقار بصوره ومواصفاته وحالته التسويقية ومستنداته فى مكان واحد." },
+    { icon: Layers, t: "المشاريع والوحدات", d: "تابع نسب الإنجاز، الوحدات المتاحة والمحجوزة والمبيعة، وخطط التسليم." },
+    { icon: Users, t: "CRM للعملاء المحتملين", d: "التقط الليدز من موقعك وواتساب ووزّعها على المستشارين بمراحل واضحة." },
+    { icon: BarChart3, t: "تقارير حية", d: "لوحات إيرادات ومبيعات وأداء الفريق تتحدث لحظياً بدون شيتات Excel." },
+    { icon: Globe, t: "موقع عام لشركتك", d: "معرض عقارات جاهز بهوية شركتك يستقبل الطلبات ويغذّى الـCRM تلقائياً." },
+    { icon: CreditCard, t: "الحجز والعربون", d: "استلم عربون الحجز إلكترونياً بمدى أو فيزا مع فواتير ومتابعة السداد." },
+];
