@@ -16,14 +16,11 @@ const Contact = () => {
 
             <section className="py-16">
                 <div className="container mx-auto grid grid-cols-1 lg:grid-cols-2 gap-10">
-                    {/* Form */}
                     <div className="lux-card rounded-2xl p-8 md:p-10">
                         <h2 className="text-2xl font-heading font-bold text-white mb-2">أرسل لنا رسالة</h2>
                         <p className="text-sm text-[hsl(40_10%_65%)] mb-6">سنرد عليك خلال 24 ساعة</p>
                         <LeadForm />
                     </div>
-
-                    {/* Info */}
                     <div className="space-y-4">
                         {[
                             { icon: MapPin, title: "العنوان", desc: "الرياض، طريق الملك فهد، برج المملكة، الطابق 32", action: null },
