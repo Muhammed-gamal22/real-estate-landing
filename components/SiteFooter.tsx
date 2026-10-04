@@ -5,7 +5,7 @@ import { FaFacebook, FaInstagram, FaTwitter, FaLinkedin } from "react-icons/fa";
 const SiteFooter = () => {
     return (
         <footer className="bg-[hsl(220_30%_5%)] text-[hsl(40_15%_85%)] border-t border-[hsl(40_30%_25%/0.2)]">
-            <div className="container mx-auto py-16">
+            <div className="w-[90%] mx-auto py-16">
                 <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-10">
                     <div className="space-y-4 lg:col-span-2">
                         <div className="flex items-center gap-3">

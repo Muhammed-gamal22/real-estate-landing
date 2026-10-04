@@ -5,7 +5,7 @@ import Link from 'next/link'
 const Companies = ({ companies }: { companies: Company[] }) => {
     return (
         <section className="py-20">
-            <div className="container grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 mx-auto">
+            <div className="w-[90%] grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 mx-auto">
                 {companies.map((s, i) => (
                     <Link
                         href={`${process.env.NEXT_PUBLIC_REDIRECT_WEBSITE}/${s._id}`}

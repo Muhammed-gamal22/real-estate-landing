@@ -35,12 +35,13 @@ const SiteNavbar = () => {
 
     return (
         <header
-            className={`fixed top-0 inset-x-0 z-50 transition-all duration-500 ${transparent
-                ? "bg-transparent border-b border-transparent"
-                : "bg-[hsl(220_30%_7%/0.85)] backdrop-blur-xl border-b border-[hsl(40_30%_25%/0.2)]"
+            className={`fixed top-0 inset-x-0 z-50 transition-all 
+                duration-500 ${transparent
+                    ? "bg-transparent border-b border-transparent"
+                    : "bg-[hsl(220_30%_7%/0.85)] backdrop-blur-xl border-b border-[hsl(40_30%_25%/0.2)]"
                 }`}
         >
-            <div className="container mx-auto flex items-center justify-between h-20">
+            <div className="w-[90%] mx-auto flex items-center justify-between h-20">
                 <Link href="/" className="flex items-center gap-3">
                     <div className="w-11 h-11 rounded-xl gold-gradient flex items-center justify-center luxury-shadow">
                         <Building2 className="w-5 h-5 text-[hsl(220_30%_10%)]" />
@@ -77,14 +78,14 @@ const SiteNavbar = () => {
                 <div className="hidden lg:flex items-center gap-3">
                     <Link
                         href="/login"
-                        className="flex items-center gap-2 text-sm text-[hsl(40_15%_85%)] hover:text-[hsl(40_70%_60%)] transition-colors"
+                        className="flex cursor-pointer items-center gap-2 text-sm text-[hsl(40_15%_85%)] hover:text-[hsl(40_70%_60%)] transition-colors"
                     >
                         <LogIn className="w-4 h-4" />
                         تسجيل الدخول
                     </Link>
 
                     <Link href="/signup">
-                        <Button className="gold-gradient cursor-pointer text-[hsl(220_30%_10%)] hover:opacity-90 font-semibold">
+                        <Button className="gold-gradient cursor-pointer  text-[hsl(220_30%_10%)] hover:opacity-90 font-semibold">
                             ابدأ تجربتك المجانية
                         </Button>
                     </Link>
@@ -92,7 +93,7 @@ const SiteNavbar = () => {
 
                 <button
                     onClick={() => setOpen((v) => !v)}
-                    className="lg:hidden w-10 h-10 rounded-lg border gold-border text-[hsl(40_30%_95%)] flex items-center justify-center"
+                    className="lg:hidden w-10 cursor-pointer h-10 rounded-lg border gold-border text-[hsl(40_30%_95%)] flex items-center justify-center"
                     aria-label="القائمة"
                 >
                     {open ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
@@ -107,7 +108,7 @@ const SiteNavbar = () => {
                                 key={it.to}
                                 href={it.to}
                                 // end={it.to === "/"}
-                                className={`px-4 py-3 rounded-lg text-sm font-medium ${it.to === "/"
+                                className={`cursor-pointer px-4 py-3 rounded-lg text-sm font-medium ${it.to === pathname
                                     ? "bg-[hsl(40_70%_55%/0.1)] text-[hsl(40_70%_60%)]"
                                     : "text-[hsl(40_15%_85%)]"
                                     }`}
@@ -115,7 +116,7 @@ const SiteNavbar = () => {
                                 {it.label}
                             </Link>
                         ))}
-                        <Button className="gold-gradient text-[hsl(220_30%_10%)] mt-2 font-semibold">
+                        <Button className="gold-gradient mx-auto w-[50%] cursor-pointer text-[hsl(220_30%_10%)] mt-2 font-semibold">
                             <Link href="/signup">ابدأ تجربتك المجانية</Link>
                         </Button>
                     </div>

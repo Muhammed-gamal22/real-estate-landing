@@ -48,7 +48,8 @@ const Resources = () => {
                 <div className="container mx-auto text-center max-w-3xl">
                     <p className="text-xs tracking-widest uppercase gold-text font-semibold mb-3">الموارد والمدونة</p>
                     <h1 className="text-5xl md:text-6xl font-heading font-bold text-white mb-5">
-                        كل ما تحتاجه <span className="gold-text">لتنمية</span> شركتك
+                        كل ما تحتاجه <span className="gold-text"
+                        >لتنمية</span> شركتك
                     </h1>
                     <p className="text-lg text-[hsl(40_15%_85%)]">مقالات، أدلة، وفيديوهات لمساعدتك على تحقيق أقصى استفادة من عقارى.</p>
                 </div>

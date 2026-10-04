@@ -7,7 +7,7 @@ const CompaniesNames = ({ companies }: { companies: Company[] }) => {
             <div className="container mx-auto">
                 <div className="flex flex-wrap items-center justify-center gap-x-10 gap-y-4">
                     {companiesNames.map((l) => (
-                        <span key={l} className="text-lg font-heading font-bold text-[hsl(40_15%_60%)]">{l}</span>
+                        <span key={l} className="text-sm md:text-lg font-heading font-bold text-[hsl(40_15%_60%)]">{l}</span>
                     ))}
                 </div>
             </div>

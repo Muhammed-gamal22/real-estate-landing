@@ -105,7 +105,7 @@ export interface Company {
     status: string;
     _id: string;
 }
-export interface Package {
+export interface PackageType {
     _id: string;
     package_name: string;
     package_price: number;
