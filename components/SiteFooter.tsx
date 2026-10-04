@@ -20,7 +20,7 @@ const SiteFooter = () => {
                         <p className="text-sm leading-relaxed text-[hsl(40_10%_65%)] max-w-md">
                             منصة SaaS متكاملة تساعد الشركات العقارية على إدارة العقارات والمشاريع والوحدات والعملاء المحتملين والمبيعات من مكان واحد.
                         </p>
-                        <div className="flex items-center gap-3 pt-2">
+                        {/* <div className="flex items-center gap-3 pt-2">
                             {[FaFacebook, FaInstagram, FaTwitter, FaLinkedin].map((Icon, i) => (
                                 <a
                                     key={i}
@@ -30,7 +30,7 @@ const SiteFooter = () => {
                                     <Icon className="w-4 h-4" />
                                 </a>
                             ))}
-                        </div>
+                        </div> */}
                     </div>
 
                     <div>
@@ -69,18 +69,46 @@ const SiteFooter = () => {
                     <div>
                         <h4 className="font-heading font-semibold text-white mb-5">تواصل معنا</h4>
                         <ul className="space-y-3 text-sm">
-                            <li className="flex items-start gap-3">
-                                <MapPin className="w-4 h-4 text-[hsl(40_70%_60%)] mt-1 shrink-0" />
-                                <span>القاهرة , مصر</span>
-                            </li>
-                            <li className="flex items-center gap-3">
-                                <Phone className="w-4 h-4 text-[hsl(40_70%_60%)]" />
-                                <span dir="ltr">+01008978510</span>
-                            </li>
-                            <li className="flex items-center gap-3">
-                                <Mail className="w-4 h-4 text-[hsl(40_70%_60%)]" />
-                                <span>muhammed.gamal002@gmail.com</span>
-                            </li>
+                            {
+                                [
+                                    {
+                                        icon: MapPin,
+                                        title: "العنوان",
+                                        desc: "القاهرة , مصر",
+                                        action: null
+
+                                    },
+                                    {
+                                        icon: Phone,
+                                        title: "الهاتف",
+                                        desc: "+01008978519",
+                                        action: "tel:+201008978519"
+                                    },
+                                    {
+                                        icon: Mail,
+                                        title: "البريد الإلكتروني",
+                                        desc: "muhammed.gamal002@gmail.com",
+                                        action: "mailto:muhammed.gamal002@gmail.com"
+                                    },
+
+                                ].map((it) => {
+                                    const Wrapper: any = it.action ? "a" : "li";
+                                    return (
+                                        <Wrapper
+                                            key={it.title}
+                                            className="flex items-start gap-3 hover:text-[hsl(40_70%_60%)] transition-colors"
+                                            href={it.action || undefined}
+                                            target={it.action?.startsWith("http") ? "_blank" : undefined}
+                                            rel={it.action?.startsWith("http") ? "noopener noreferrer" : undefined}
+                                        >
+                                            <it.icon className="w-4 h-4 text-[hsl(40_70%_60%)] mt-1 shrink-0" />
+                                            <span>{it.desc}</span>
+                                        </Wrapper>
+                                    )
+                                })
+
+                            }
+
                         </ul>
                     </div>
                 </div>

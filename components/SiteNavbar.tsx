@@ -82,9 +82,12 @@ const SiteNavbar = () => {
                         <LogIn className="w-4 h-4" />
                         تسجيل الدخول
                     </Link>
-                    <Button className="gold-gradient text-[hsl(220_30%_10%)] hover:opacity-90 font-semibold">
-                        <Link href="/signup">ابدأ تجربتك المجانية</Link>
-                    </Button>
+
+                    <Link href="/signup">
+                        <Button className="gold-gradient cursor-pointer text-[hsl(220_30%_10%)] hover:opacity-90 font-semibold">
+                            ابدأ تجربتك المجانية
+                        </Button>
+                    </Link>
                 </div>
 
                 <button
