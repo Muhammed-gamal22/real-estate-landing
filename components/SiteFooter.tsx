@@ -71,15 +71,15 @@ const SiteFooter = () => {
                         <ul className="space-y-3 text-sm">
                             <li className="flex items-start gap-3">
                                 <MapPin className="w-4 h-4 text-[hsl(40_70%_60%)] mt-1 shrink-0" />
-                                <span>الرياض، طريق الملك فهد</span>
+                                <span>القاهرة , مصر</span>
                             </li>
                             <li className="flex items-center gap-3">
                                 <Phone className="w-4 h-4 text-[hsl(40_70%_60%)]" />
-                                <span dir="ltr">+966 50 000 0000</span>
+                                <span dir="ltr">+01008978510</span>
                             </li>
                             <li className="flex items-center gap-3">
                                 <Mail className="w-4 h-4 text-[hsl(40_70%_60%)]" />
-                                <span>hello@aqari.sa</span>
+                                <span>muhammed.gamal002@gmail.com</span>
                             </li>
                         </ul>
                     </div>

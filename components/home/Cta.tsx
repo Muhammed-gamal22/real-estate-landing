@@ -10,19 +10,25 @@ const Cta = () => {
                         جاهز تنقل شركتك <span className="gold-text">للمنصة</span>؟
                     </h2>
                     <p className="text-[hsl(40_15%_82%)] max-w-2xl mx-auto leading-relaxed">
-                        ابدأ تجربة مجانية ١٤ يوم، أو احجز عرضاً توضيحياً مع فريقنا لنجهّز حسابك وبياناتك بالكامل.
+                        ابدأ تجربة مجانية لفترة محدودة أو احجز عرضاً توضيحياً مع فريقنا لنجهّز حسابك وبياناتك بالكامل.
                     </p>
                     <div className="flex flex-wrap justify-center gap-3">
-                        <Button size="lg" className="gold-gradient text-[hsl(220_30%_10%)] font-semibold h-14 px-8 hover:opacity-90">
-                            <Link href="/signup">ابدأ مجاناً</Link>
-                        </Button>
-                        <Button size="lg" variant="outline" className="h-14 px-8 bg-transparent border-[hsl(40_50%_50%/0.4)] text-white hover:bg-[hsl(40_70%_55%/0.1)] hover:text-[hsl(40_70%_60%)]">
-                            <Link href="/contact">احجز عرضاً توضيحياً</Link>
-                        </Button>
+
+                        <Link href="/signup">
+                            <Button size="lg" className="gold-gradient cursor-pointer text-[hsl(220_30%_10%)] font-semibold h-14 px-8 hover:opacity-90">
+                                ابدأ مجاناً
+                            </Button>
+                        </Link>
+                        <Link href="/contact">
+                            <Button size="lg" variant="outline" className="h-14 cursor-pointer px-8 bg-transparent border-[hsl(40_50%_50%/0.4)] text-white hover:bg-[hsl(40_70%_55%/0.1)] hover:text-[hsl(40_70%_60%)]">
+                                احجز عرضاً توضيحياً
+                            </Button>
+                        </Link>
+
                     </div>
                 </div>
             </div>
-        </section>
+        </section >
     )
 }
 

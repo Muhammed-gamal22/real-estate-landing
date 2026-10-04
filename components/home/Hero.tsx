@@ -21,7 +21,7 @@ const Hero = () => {
                     </p>
                     <div className="flex flex-wrap gap-3 pt-2">
                         <Button size="lg" className="gold-gradient text-[hsl(220_30%_10%)] font-semibold h-14 px-8 hover:opacity-90">
-                            <Link href="/signup">ابدأ تجربتك المجانية ١٤ يوم</Link>
+                            <Link href="/signup">ابدأ تجربتك المجانية</Link>
                         </Button>
                         <Button size="lg" variant="outline" className="h-14 px-8 bg-transparent border-[hsl(40_50%_50%/0.4)] text-white hover:bg-[hsl(40_70%_55%/0.1)] hover:text-[hsl(40_70%_60%)]">
                             <Link href="/features" className="flex items-center gap-2"><PlayCircle className="w-5 h-5" />شاهد المنصة</Link>

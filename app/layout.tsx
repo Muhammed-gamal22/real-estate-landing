@@ -6,7 +6,7 @@ import SiteFooter from "@/components/SiteFooter";
 import WhatsAppFloat from "@/components/WhatsAppFloat";
 import { AuthProvider } from "@/contexts/AuthContext";
 import { CustomLayout } from "@/layout/CustomLayout";
-
+import { Toaster } from "sonner";
 const geistSans = Geist({
   variable: "--font-geist-sans",
   subsets: ["latin"],
@@ -31,9 +31,9 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       <body className="min-h-screen bg-[hsl(220_30%_7%)] text-[hsl(40_30%_95%)] font-body">
         <AuthProvider>
           <CustomLayout>
+            <Toaster position="top-right" />
             <SiteNavbar />
             {children}
-
             <SiteFooter />
             <WhatsAppFloat />
           </CustomLayout>

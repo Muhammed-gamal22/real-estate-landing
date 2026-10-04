@@ -71,7 +71,7 @@ const Pricing = async () => {
                         <span className="text-xs tracking-widest gold-text font-semibold">أسعار شفافة</span>
                     </div>
                     <h1 className="text-5xl md:text-6xl font-heading font-bold text-white mb-5">اختر ما يناسب <span className="gold-text">حجم شركتك</span></h1>
-                    <p className="text-lg text-[hsl(40_15%_85%)] mb-8">جميع الباقات تشمل 14 يوم تجربة مجانية بدون بطاقة ائتمان.</p>
+                    <p className="text-lg text-[hsl(40_15%_85%)] mb-8">باقة تجريبية لفترة محدودة</p>
 
                     {/* <div className="inline-flex cursor-pointer items-center bg-[hsl(220_30%_5%)] border gold-border rounded-full p-1">
                         <button

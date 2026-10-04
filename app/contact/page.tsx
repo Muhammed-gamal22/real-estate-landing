@@ -2,6 +2,10 @@
 import { MapPin, Phone, Mail, Clock, MessageCircle } from "lucide-react";
 import LeadForm from "@/components/LeadForm";
 const Contact = () => {
+    const lat = 30.0444;
+    const lng = 31.2357;
+
+
     return (
         <>
             <section className="pt-32 pb-12 bg-[hsl(220_30%_5%)] border-b border-[hsl(40_30%_25%/0.2)]">
@@ -23,11 +27,27 @@ const Contact = () => {
                     </div>
                     <div className="space-y-4">
                         {[
-                            { icon: MapPin, title: "العنوان", desc: "الرياض، طريق الملك فهد، برج المملكة، الطابق 32", action: null },
-                            { icon: Phone, title: "الهاتف", desc: "+966 50 000 0000", action: "tel:+966500000000" },
-                            { icon: MessageCircle, title: "واتساب", desc: "+966 50 000 0000", action: "https://wa.me/966500000000" },
-                            { icon: Mail, title: "البريد الإلكتروني", desc: "info@aqari.sa", action: "mailto:info@aqari.sa" },
-                            { icon: Clock, title: "ساعات العمل", desc: "السبت - الخميس: 9 صباحاً - 9 مساءً", action: null },
+                            {
+                                icon: MapPin, title: "العنوان",
+                                desc: "القاهرة,مصر",
+                                action: null
+                            },
+                            {
+                                icon: Phone, title: "الهاتف", desc: "+201008978519",
+                                action: "tel:+201008978519"
+                            },
+                            {
+                                icon: MessageCircle, title: "واتساب",
+                                desc: "+201008978519", action: "https://wa.me/201008978519"
+                            },
+                            {
+                                icon: Mail, title: "البريد الإلكتروني",
+                                desc: "info@aqari.sa", action: "mailto:info@aqari.sa"
+                            },
+                            {
+                                icon: Clock, title: "ساعات العمل",
+                                desc: "السبت - الخميس: 9 صباحاً - 9 مساءً", action: null
+                            },
                         ].map((it, i) => {
                             const Wrapper: any = it.action ? "a" : "div";
                             return (
@@ -49,11 +69,10 @@ const Contact = () => {
                             );
                         })}
 
-                        {/* Map */}
                         <div className="lux-card rounded-2xl overflow-hidden h-64">
                             <iframe
                                 title="موقعنا"
-                                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3625.4!2d46.6753!3d24.7136!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zMjTCsDQyJzQ5LjAiTiA0NsKwNDAnMzEuMSJF!5e0!3m2!1sen!2ssa!4v1700000000000"
+                                src={`https://www.google.com/maps?q=${lat},${lng}&output=embed`}
                                 className="w-full h-full grayscale-[30%] opacity-90"
                                 loading="lazy"
                                 referrerPolicy="no-referrer-when-downgrade"
